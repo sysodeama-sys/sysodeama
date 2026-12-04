@@ -7,16 +7,18 @@ const NAV_LINKS = [
   { label: 'Home', path: '/' },
   { label: 'Services', path: '/services' },
   { label: 'Portfolio', path: '/portfolio' },
-  { label: 'Contact', path: '/contact' },
+  { label: 'Products', path: '/products' },
+  // { label: 'Pricing', path: '/pricing' },
+  { label: 'FAQ', path: '/faq' },
 ];
 
 const SERVICE_LINKS = [
-  { label: 'AI Automation', path: '/services' },
-  { label: 'Software Products', path: '/services' },
-  { label: 'Web Development', path: '/services' },
-  { label: 'Mobile Apps', path: '/services' },
+  { label: 'AI Workflow Automation', path: '/services' },
+  { label: 'AI-Powered Products', path: '/services' },
+  { label: 'Core Web Systems', path: '/services' },
+  { label: 'Native Mobile Apps', path: '/services' },
   { label: 'Data & Analytics', path: '/services' },
-  { label: 'Product Strategy', path: '/services' },
+  { label: 'Product Strategy & UX', path: '/services' },
 ];
 
 const SOCIAL_LINKS = [
@@ -30,48 +32,41 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#020202] border-t border-white/5 relative overflow-hidden antialiased">
-
-      {/* Background accent */}
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-700/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff00_1px,transparent_1px),linear-gradient(to_bottom,#ffffff00_1px,transparent_1px)] bg-[size:44px_44px] opacity-[0.015] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-
-        {/* ── Main footer body ── */}
-        <div className="py-14 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-10 sm:gap-12">
-
-          {/* Brand column */}
+    <footer className="bg-[#050507] border-t border-white/[0.06] relative overflow-hidden z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="py-14 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.2fr] gap-10 sm:gap-12">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             className="space-y-5"
           >
             <Link to="/" className="inline-flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-xl bg-zinc-900 border border-white/10 overflow-hidden flex items-center justify-center p-1">
+              <div className="w-8 h-8 rounded-xl bg-white/[0.04] border border-white/10 overflow-hidden flex items-center justify-center p-1">
                 <img src={logoImg} alt="SYSODEAMA" className="w-full h-full object-contain" />
               </div>
-              <span className="text-lg font-extrabold text-white tracking-tight uppercase">
-                {navbarBrandName}<span className="text-blue-500">.</span>
+              <span className="font-display text-lg font-bold text-white tracking-tight uppercase">
+                {navbarBrandName}
+                <span className="text-blue-500">.</span>
               </span>
             </Link>
 
-            <p className="text-sm text-zinc-500 leading-relaxed max-w-xs">
-              We build AI-powered software products and automation systems that help businesses move faster, work smarter, and grow with confidence.
+            <p className="text-sm text-zinc-400 leading-relaxed max-w-xs">
+              We build AI-powered software products and automation systems that help businesses move faster, work smarter, and scale with confidence.
             </p>
 
-            {/* Keywords */}
             <div className="flex flex-wrap gap-2">
-              {['AI Automation', 'Software', 'Innovation', 'Products'].map(kw => (
-                <span key={kw} className="px-2.5 py-1 bg-white/[0.03] border border-white/6 text-[10px] font-semibold uppercase tracking-wider rounded-lg text-zinc-600">
+              {['AI Automation', 'Software', 'Innovation', 'Products'].map((kw) => (
+                <span
+                  key={kw}
+                  className="px-2.5 py-1 bg-white/[0.03] border border-white/[0.07] font-mono text-[10px] uppercase tracking-wider rounded-lg text-zinc-500"
+                >
                   {kw}
                 </span>
               ))}
             </div>
 
-            {/* Social icons */}
             <div className="flex gap-2.5 pt-1">
               {SOCIAL_LINKS.map((soc) => (
                 <a
@@ -80,7 +75,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={soc.label}
-                  className="w-9 h-9 rounded-xl bg-zinc-900/60 border border-white/6 flex items-center justify-center text-zinc-500 hover:text-white hover:bg-zinc-800 hover:border-white/12 transition-all duration-300"
+                  className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] hover:border-white/15 transition-all duration-300"
                 >
                   <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d={soc.icon} />
@@ -90,20 +85,14 @@ export default function Footer() {
             </div>
           </motion.div>
 
-          {/* Navigate */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.08 }}
-          >
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-5">Navigate</h4>
-            <ul className="space-y-3">
-              {NAV_LINKS.map(link => (
+          <div>
+            <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-5">Navigate</h4>
+            <ul className="space-y-2.5">
+              {NAV_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.path}
-                    className="text-sm text-zinc-500 hover:text-white transition-colors duration-200 flex items-center gap-2 group"
+                    className="text-sm text-zinc-400 hover:text-white transition-colors duration-200 flex items-center gap-2 group"
                   >
                     <span className="w-0 group-hover:w-3 h-px bg-blue-500 transition-all duration-300 shrink-0" />
                     {link.label}
@@ -111,22 +100,16 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          {/* Services */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.12 }}
-          >
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-5">Services</h4>
-            <ul className="space-y-3">
-              {SERVICE_LINKS.map(link => (
+          <div>
+            <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-5">Capabilities</h4>
+            <ul className="space-y-2.5">
+              {SERVICE_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.path}
-                    className="text-sm text-zinc-500 hover:text-white transition-colors duration-200 flex items-center gap-2 group"
+                    className="text-sm text-zinc-400 hover:text-white transition-colors duration-200 flex items-center gap-2 group"
                   >
                     <span className="w-0 group-hover:w-3 h-px bg-blue-500 transition-all duration-300 shrink-0" />
                     {link.label}
@@ -134,39 +117,24 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          {/* Contact info */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.16 }}
-            className="space-y-5"
-          >
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-zinc-600">Get in Touch</h4>
+          <div className="space-y-5">
+            <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">Get in Touch</h4>
             <div className="space-y-3">
-              <a
-                href="mailto:sysodeama@gmail.com"
-                className="flex items-start gap-2.5 group"
-              >
+              <a href="mailto:sysodeama@gmail.com" className="flex items-start gap-2.5 group">
                 <svg className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <span className="text-sm text-zinc-500 group-hover:text-white transition-colors break-all">
+                <span className="text-sm text-zinc-400 group-hover:text-white transition-colors break-all">
                   sysodeama@gmail.com
                 </span>
               </a>
-              <a
-                href="https://wa.me/919234324140"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-start gap-2.5 group"
-              >
+              <a href="https://wa.me/919234324140" target="_blank" rel="noreferrer" className="flex items-start gap-2.5 group">
                 <svg className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
-                <span className="text-sm text-zinc-500 group-hover:text-white transition-colors">
+                <span className="text-sm text-zinc-400 group-hover:text-white transition-colors">
                   +91 92343 24140
                 </span>
               </a>
@@ -175,7 +143,7 @@ export default function Footer() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <span className="text-sm text-zinc-500 leading-snug">
+                <span className="text-sm text-zinc-400 leading-snug">
                   Lucknow, Uttar Pradesh<br />India
                 </span>
               </div>
@@ -183,28 +151,27 @@ export default function Footer() {
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold uppercase tracking-widest rounded-xl transition-all duration-300 hover:shadow-[0_4px_20px_rgba(37,99,235,0.4)]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold uppercase tracking-[0.14em] rounded-xl transition-all duration-300 hover:shadow-[0_4px_20px_rgba(37,99,235,0.4)]"
             >
               Start a Project
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </Link>
-          </motion.div>
+          </div>
         </div>
 
-        {/* ── Bottom bar ── */}
-        <div className="py-5 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <div className="py-5 border-t border-white/[0.06] flex flex-col sm:flex-row justify-between items-center gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs text-zinc-600 font-medium">Available for new projects</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-xs text-zinc-400 font-medium">Available for new projects</span>
           </div>
 
           <div className="text-center sm:text-right">
-            <p className="text-xs text-zinc-700">
+            <p className="text-xs text-zinc-500">
               &copy; {currentYear} {navbarBrandName} Inc. All rights reserved.
             </p>
-            <p className="text-[10px] text-zinc-800 mt-0.5">
+            <p className="font-mono text-[10px] text-zinc-600 mt-0.5">
               AI Automation · Software Products · Innovation
             </p>
           </div>
