@@ -56,7 +56,6 @@ export default function Navbar() {
           </div>
           <span className="font-display font-bold text-white tracking-tight text-sm uppercase">
             {navbarBrandName}
-            <span className="text-blue-500">.</span>
           </span>
         </NavLink>
 
