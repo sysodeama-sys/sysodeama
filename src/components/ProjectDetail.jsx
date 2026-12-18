@@ -152,8 +152,33 @@ export default function ProjectDetail() {
 
         <div className="space-y-4 lg:sticky lg:top-28">
           <SurfaceCard className="overflow-hidden" hover={false}>
-            <div className="aspect-[16/10] overflow-hidden bg-black/40">
+            <div className="relative aspect-[16/10] overflow-hidden bg-black/50 group">
               <img src={activeImage} alt={`${project.title} preview ${activeImageIndex + 1}`} className="w-full h-full object-cover" />
+              {galleryImages.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveImageIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length)
+                    }
+                    aria-label="Previous screenshot"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-black/65 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveImageIndex((prev) => (prev + 1) % galleryImages.length)}
+                    aria-label="Next screenshot"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-black/65 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    ›
+                  </button>
+                  <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md border border-white/10 font-mono text-[10px] text-zinc-200">
+                    {activeImageIndex + 1} / {galleryImages.length}
+                  </div>
+                </>
+              )}
             </div>
 
             {galleryImages.length > 1 && (

@@ -15,7 +15,7 @@ function PortfolioCard({ project, index }) {
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.45, delay: index * 0.05 }}
     >
-      <SurfaceCard className="group h-full flex flex-col hover:border-white/20">
+      <SurfaceCard className="group h-full flex flex-col hover:border-white/20 hover:-translate-y-0.5">
         <div className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${project.gradient}`}>
           <img
             src={project.img}
@@ -35,6 +35,11 @@ function PortfolioCard({ project, index }) {
 
         <div className="p-6 flex flex-col flex-1 gap-4">
           <div>
+            {project.type && (
+              <p className="font-mono text-[10px] uppercase tracking-widest text-blue-400 mb-1">
+                {project.type}
+              </p>
+            )}
             <h3 className="font-display text-lg font-bold text-white group-hover:text-blue-400 transition-colors tracking-tight">
               {project.title}
             </h3>

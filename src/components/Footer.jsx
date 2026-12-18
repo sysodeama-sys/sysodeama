@@ -32,7 +32,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#050507] border-t border-white/[0.06] relative overflow-hidden z-10">
+    <footer className="bg-[#050507] border-t border-white/[0.07] relative overflow-hidden z-10">
+      <div className="pointer-events-none absolute top-0 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-blue-500/35 to-transparent" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="py-14 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.2fr] gap-10 sm:gap-12">
           <motion.div

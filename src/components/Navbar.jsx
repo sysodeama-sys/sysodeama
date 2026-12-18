@@ -46,8 +46,8 @@ export default function Navbar() {
         aria-label="Primary Navigation"
         className={`pointer-events-auto flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-2xl border transition-all duration-500 w-full max-w-4xl lg:w-auto backdrop-blur-2xl ${
           scrolled
-            ? 'bg-[#0B0B0F]/90 border-white/12 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9)]'
-            : 'bg-[#0B0B0F]/70 border-white/[0.07]'
+            ? 'bg-[#0C0C12]/92 border-white/15 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.95)]'
+            : 'bg-[#0C0C12]/75 border-white/[0.09]'
         }`}
       >
         <NavLink to="/" className="flex items-center gap-2.5 pl-1.5 pr-2 shrink-0 group">

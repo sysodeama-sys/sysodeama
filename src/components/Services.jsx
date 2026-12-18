@@ -22,7 +22,8 @@ function ServiceCard({ service, index }) {
       viewport={{ once: true, margin: '-30px' }}
       transition={{ duration: 0.5, delay: (index % 2) * 0.06 }}
     >
-      <SurfaceCard className="group p-6 sm:p-7 h-full flex flex-col sm:flex-row gap-5 sm:gap-6 hover:border-blue-500/30">
+      <SurfaceCard className="group p-6 sm:p-7 h-full flex flex-col sm:flex-row gap-5 sm:gap-6 hover:border-blue-500/35 hover:-translate-y-0.5">
+        <div className="pointer-events-none absolute top-0 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-blue-500/0 group-hover:via-blue-500/50 to-transparent transition-all duration-500" />
         <div className="shrink-0">
           <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${service.color} to-[#0B0B0F] flex items-center justify-center border border-white/10 shadow-lg group-hover:scale-105 transition-transform duration-300`}>
             <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -144,8 +144,9 @@ export default function Home() {
               <div className="absolute inset-5 rounded-full border border-blue-500/15 animate-[spin_18s_linear_infinite_reverse]" />
 
               <SurfaceCard className="absolute inset-9 rounded-[2rem] flex items-center justify-center p-10 shadow-2xl" hover={false}>
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.16),transparent_68%)] pointer-events-none" />
                 <div
-                  className="absolute inset-0 opacity-40"
+                  className="absolute inset-0 opacity-45"
                   style={{
                     backgroundImage:
                       'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
@@ -269,13 +270,18 @@ export default function Home() {
                         {proj.slug ? 'View Case Study →' : 'Open Live ↗'}
                       </div>
                     </div>
-                    <div className="p-6">
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-blue-400 mb-1.5">
-                        {proj.tag}
-                      </p>
-                      <h3 className="font-display text-xl font-bold text-white tracking-tight group-hover:text-blue-400 transition-colors">
-                        {proj.title}
-                      </h3>
+                    <div className="p-6 flex items-end justify-between gap-4">
+                      <div>
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-blue-400 mb-1.5">
+                          {proj.tag}
+                        </p>
+                        <h3 className="font-display text-xl font-bold text-white tracking-tight group-hover:text-blue-400 transition-colors">
+                          {proj.title}
+                        </h3>
+                      </div>
+                      <span className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-blue-500/40 group-hover:bg-blue-600/15 transition-all shrink-0">
+                        →
+                      </span>
                     </div>
                   </SurfaceCard>
                 );
