@@ -54,7 +54,7 @@ export default function OurProducts() {
         <SectionHeader
           eyebrow="SYSODEAMA Product Lab"
           title="Coming"
-          accentWord="Soon."
+          accentWord="Soon"
           subtitle="We are engineering a suite of AI-native software products designed to automate complex operational workflows. Join the early access list below."
           as="h1"
         />

@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { projectsData } from '../data/projectsData';
+import { fetchProjectBySlug } from '../api/projectsApi';
 import SurfaceCard from './ui/SurfaceCard';
 import Button from './ui/Button';
 
@@ -14,16 +14,72 @@ const accentMap = {
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const project = projectsData.find((p) => p.slug === slug);
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
-  if (!project) return <Navigate to="/portfolio" replace />;
+  useEffect(() => {
+    let active = true;
+    fetchProjectBySlug(slug)
+      .then((res) => {
+        if (!active) return;
+        setData(res);
+        setNotFound(false);
+        setActiveImageIndex(0);
+      })
+      .catch((err) => {
+        if (!active) return;
+        if (err.status === 404) {
+          setNotFound(true);
+        } else {
+          setData(null);
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
 
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  if (notFound) return <Navigate to="/portfolio" replace />;
+
+  if (loading) {
+    return (
+      <div className="w-full pt-32 pb-24 px-4 sm:px-6 max-w-7xl mx-auto animate-pulse space-y-8">
+        <div className="h-4 w-32 bg-white/[0.06] rounded" />
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10">
+          <div className="space-y-4">
+            <div className="h-12 w-3/4 bg-white/[0.08] rounded" />
+            <div className="h-4 w-full bg-white/[0.05] rounded" />
+            <div className="h-4 w-5/6 bg-white/[0.05] rounded" />
+          </div>
+          <div className="aspect-[16/10] bg-white/[0.04] rounded-2xl" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!data?.project) {
+    return (
+      <div className="w-full pt-36 pb-24 px-4 sm:px-6 max-w-3xl mx-auto text-center">
+        <SurfaceCard className="p-10 space-y-4" hover={false}>
+          <p className="text-zinc-400 text-sm">
+            Unable to load project details from the backend right now.
+          </p>
+          <Button to="/portfolio" variant="secondary" size="md">
+            Back to Portfolio
+          </Button>
+        </SurfaceCard>
+      </div>
+    );
+  }
+
+  const { project, prevProject, nextProject } = data;
   const accent = accentMap[project.accentColor] || accentMap.blue;
-  const currentIndex = projectsData.findIndex((p) => p.slug === slug);
-  const nextProject = projectsData[(currentIndex + 1) % projectsData.length];
-  const prevProject = projectsData[(currentIndex - 1 + projectsData.length) % projectsData.length];
-
   const galleryImages = project.gallery?.length ? project.gallery : [project.img];
   const activeImage = galleryImages[activeImageIndex] || project.img;
   const paragraphs = project.longDescription.split('\n\n');
@@ -192,33 +248,35 @@ export default function ProjectDetail() {
       </section>
 
       <div className="mt-16 pt-8 border-t border-white/[0.07] flex flex-col sm:flex-row justify-between gap-4">
-        <Link
-          to={`/portfolio/${prevProject.slug}`}
-          onClick={() => setActiveImageIndex(0)}
-          className="group flex items-center gap-3 text-sm text-zinc-400 hover:text-white transition-colors"
-        >
-          <span>←</span>
-          <div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-600">Previous</div>
-            <div className="font-display font-semibold text-white group-hover:text-blue-400 transition-colors">
-              {prevProject.title}
+        {prevProject && (
+          <Link
+            to={`/portfolio/${prevProject.slug}`}
+            className="group flex items-center gap-3 text-sm text-zinc-400 hover:text-white transition-colors"
+          >
+            <span>←</span>
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-600">Previous</div>
+              <div className="font-display font-semibold text-white group-hover:text-blue-400 transition-colors">
+                {prevProject.title}
+              </div>
             </div>
-          </div>
-        </Link>
+          </Link>
+        )}
 
-        <Link
-          to={`/portfolio/${nextProject.slug}`}
-          onClick={() => setActiveImageIndex(0)}
-          className="group flex items-center gap-3 text-sm text-zinc-400 hover:text-white transition-colors sm:text-right sm:flex-row-reverse"
-        >
-          <span>→</span>
-          <div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-600">Next</div>
-            <div className="font-display font-semibold text-white group-hover:text-blue-400 transition-colors">
-              {nextProject.title}
+        {nextProject && (
+          <Link
+            to={`/portfolio/${nextProject.slug}`}
+            className="group flex items-center gap-3 text-sm text-zinc-400 hover:text-white transition-colors sm:text-right sm:flex-row-reverse"
+          >
+            <span>→</span>
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-600">Next</div>
+              <div className="font-display font-semibold text-white group-hover:text-blue-400 transition-colors">
+                {nextProject.title}
+              </div>
             </div>
-          </div>
-        </Link>
+          </Link>
+        )}
       </div>
     </div>
   );

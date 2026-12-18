@@ -14,7 +14,7 @@ export default function NotFound() {
           ERROR 404
         </div>
         <h1 className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-white">
-          Page not found.
+          Page not found
         </h1>
         <p className="text-zinc-400 text-base leading-relaxed">
           The route you requested does not exist or has been moved during our studio redesign.

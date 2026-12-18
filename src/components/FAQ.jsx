@@ -56,7 +56,7 @@ export default function FAQ() {
       <SectionHeader
         eyebrow="Knowledge Base"
         title="Frequently Asked"
-        accentWord="Questions."
+        accentWord="Questions"
         subtitle="Everything you need to know about our engineering process, timelines, and collaboration."
         as="h1"
         className="mb-14"
