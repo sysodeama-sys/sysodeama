@@ -1,7 +1,8 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import visualBannerImg from '../assets/LOGO_PNG.png';
-import { featuredBuilds } from '../data/homeData';
+import { fetchFeaturedBuilds } from '../api/projectsApi';
 import SectionHeader from './ui/SectionHeader';
 import Button from './ui/Button';
 import SurfaceCard from './ui/SurfaceCard';
@@ -44,6 +45,26 @@ const PILLARS = [
 ];
 
 export default function Home() {
+  const [featuredBuilds, setFeaturedBuilds] = useState([]);
+  const [buildsLoading, setBuildsLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    fetchFeaturedBuilds()
+      .then((items) => {
+        if (active) setFeaturedBuilds(items);
+      })
+      .catch(() => {
+        if (active) setFeaturedBuilds([]);
+      })
+      .finally(() => {
+        if (active) setBuildsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="w-full">
       {/* ── HERO ── */}
@@ -73,7 +94,7 @@ export default function Home() {
               <span className="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 via-blue-500 to-indigo-400">
                 AI-Powered
               </span>{' '}
-              Software.
+              Software
             </motion.h1>
 
             <motion.p variants={fadeUp()} className="text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed">
@@ -164,7 +185,7 @@ export default function Home() {
           <SectionHeader
             eyebrow="What We Do"
             title="Built on Three"
-            accentWord="Pillars."
+            accentWord="Pillars"
             subtitle="Every engagement combines intelligent automation, resilient engineering, and thoughtful product design."
             className="mb-14"
           />
@@ -207,7 +228,7 @@ export default function Home() {
             <SectionHeader
               eyebrow="Featured Work"
               title="Recent"
-              accentWord="Builds."
+              accentWord="Builds"
               align="left"
             />
             <Link
@@ -222,53 +243,65 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {featuredBuilds.map((proj, i) => {
-              const cardInner = (
-                <SurfaceCard className="hover:border-white/20">
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <img
-                      src={proj.img}
-                      alt={proj.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 brightness-75 group-hover:brightness-90"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0F] via-transparent to-transparent" />
-                    <div className="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 font-mono text-[10px] uppercase tracking-wider text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                      {proj.slug ? 'View Case Study →' : 'Open Live ↗'}
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-blue-400 mb-1.5">
-                      {proj.tag}
-                    </p>
-                    <h3 className="font-display text-xl font-bold text-white tracking-tight group-hover:text-blue-400 transition-colors">
-                      {proj.title}
-                    </h3>
+            {buildsLoading ? (
+              [0, 1].map((idx) => (
+                <SurfaceCard key={idx} className="animate-pulse" hover={false}>
+                  <div className="aspect-[16/10] bg-white/[0.04]" />
+                  <div className="p-6 space-y-2.5">
+                    <div className="h-3 w-32 bg-white/[0.06] rounded" />
+                    <div className="h-6 w-48 bg-white/[0.08] rounded" />
                   </div>
                 </SurfaceCard>
-              );
+              ))
+            ) : (
+              featuredBuilds.map((proj, i) => {
+                const cardInner = (
+                  <SurfaceCard className="hover:border-white/20">
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <img
+                        src={proj.img}
+                        alt={proj.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 brightness-75 group-hover:brightness-90"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0F] via-transparent to-transparent" />
+                      <div className="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 font-mono text-[10px] uppercase tracking-wider text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                        {proj.slug ? 'View Case Study →' : 'Open Live ↗'}
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-blue-400 mb-1.5">
+                        {proj.tag}
+                      </p>
+                      <h3 className="font-display text-xl font-bold text-white tracking-tight group-hover:text-blue-400 transition-colors">
+                        {proj.title}
+                      </h3>
+                    </div>
+                  </SurfaceCard>
+                );
 
-              return (
-                <motion.div
-                  key={proj.title}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.6, delay: i * 0.1 }}
-                  className={proj.pos === 'end' ? 'md:mt-14' : ''}
-                >
-                  {proj.slug ? (
-                    <Link to={`/portfolio/${proj.slug}`} className="block group">
-                      {cardInner}
-                    </Link>
-                  ) : (
-                    <a href={proj.demo} target="_blank" rel="noreferrer" className="block group">
-                      {cardInner}
-                    </a>
-                  )}
-                </motion.div>
-              );
-            })}
+                return (
+                  <motion.div
+                    key={proj.title}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.6, delay: i * 0.1 }}
+                    className={proj.pos === 'end' ? 'md:mt-14' : ''}
+                  >
+                    {proj.slug ? (
+                      <Link to={`/portfolio/${proj.slug}`} className="block group">
+                        {cardInner}
+                      </Link>
+                    ) : (
+                      <a href={proj.demo} target="_blank" rel="noreferrer" className="block group">
+                        {cardInner}
+                      </a>
+                    )}
+                  </motion.div>
+                );
+              })
+            )}
           </div>
         </div>
       </section>

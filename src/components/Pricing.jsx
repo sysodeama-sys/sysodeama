@@ -109,7 +109,7 @@ export default function Pricing({ setSelectedPlan }) {
           <SectionHeader
             eyebrow="Transparent Engagement"
             title="Simple, Scalable"
-            accentWord="Pricing."
+            accentWord="Pricing"
             subtitle="Clear starting scopes for MVPs, growing SaaS platforms, and enterprise AI automation retainers."
             as="h1"
           />
@@ -125,7 +125,7 @@ export default function Pricing({ setSelectedPlan }) {
       </section>
 
       <section className="pb-24 px-4 sm:px-6 max-w-4xl mx-auto">
-        <SectionHeader eyebrow="Billing & Ownership" title="Common" accentWord="Questions." className="mb-10" />
+        <SectionHeader eyebrow="Billing & Ownership" title="Common" accentWord="Questions" className="mb-10" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {pricingFaqs.map((item) => (
             <SurfaceCard key={item.q} className="p-6">

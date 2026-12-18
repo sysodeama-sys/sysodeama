@@ -48,7 +48,6 @@ export default function Footer() {
               </div>
               <span className="font-display text-lg font-bold text-white tracking-tight uppercase">
                 {navbarBrandName}
-                <span className="text-blue-500">.</span>
               </span>
             </Link>
 

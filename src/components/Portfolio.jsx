@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { projectsData } from '../data/projectsData';
+import { fetchProjects } from '../api/projectsApi';
 import SectionHeader from './ui/SectionHeader';
 import SurfaceCard from './ui/SurfaceCard';
 import Button from './ui/Button';
@@ -84,10 +84,31 @@ function PortfolioCard({ project, index }) {
 }
 
 export default function Portfolio() {
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [filter, setFilter] = useState('All');
+
+  useEffect(() => {
+    let active = true;
+    fetchProjects()
+      .then((items) => {
+        if (active) setProjects(items);
+      })
+      .catch(() => {
+        if (active) setError(true);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const categories = ['All', 'Web Ecosystems', 'Backend Architecture'];
   const filteredProjects =
-    filter === 'All' ? projectsData : projectsData.filter((p) => p.category === filter);
+    filter === 'All' ? projects : projects.filter((p) => p.category === filter);
 
   return (
     <div className="w-full">
@@ -96,7 +117,7 @@ export default function Portfolio() {
           <SectionHeader
             eyebrow="Our Work"
             title="Built with"
-            accentWord="Precision."
+            accentWord="Precision"
             subtitle="A curated collection of AI-powered and software products we have designed, engineered, and shipped."
             as="h1"
           />
@@ -121,13 +142,34 @@ export default function Portfolio() {
       </section>
 
       <section className="pb-20 sm:pb-28 px-4 sm:px-6 max-w-7xl mx-auto">
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
-              <PortfolioCard key={project.id} project={project} index={index} />
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[0, 1, 2].map((idx) => (
+              <SurfaceCard key={idx} className="animate-pulse h-96" hover={false}>
+                <div className="aspect-[16/10] bg-white/[0.04]" />
+                <div className="p-6 space-y-3">
+                  <div className="h-5 w-40 bg-white/[0.08] rounded" />
+                  <div className="h-4 w-full bg-white/[0.05] rounded" />
+                  <div className="h-4 w-2/3 bg-white/[0.05] rounded" />
+                </div>
+              </SurfaceCard>
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+        ) : error ? (
+          <SurfaceCard className="p-10 text-center" hover={false}>
+            <p className="text-sm text-zinc-400">
+              Unable to load portfolio projects from the backend right now. Please try again shortly.
+            </p>
+          </SurfaceCard>
+        ) : (
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.map((project, index) => (
+                <PortfolioCard key={project.id} project={project} index={index} />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
       </section>
 
       <section className="pb-20 sm:pb-28 px-4 sm:px-6 max-w-7xl mx-auto">

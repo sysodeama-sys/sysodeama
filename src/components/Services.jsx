@@ -82,7 +82,7 @@ export default function Services() {
           <SectionHeader
             eyebrow="What We Build"
             title={`${nameOfCompany}`}
-            accentWord="Services."
+            accentWord="Services"
             subtitle="From AI automation pipelines to full-stack software products — we deliver end-to-end engineering with a focus on quality, speed, and lasting impact."
             as="h1"
           />

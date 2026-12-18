@@ -116,7 +116,7 @@ export default function Contact({ selectedPlan }) {
         <SectionHeader
           eyebrow="Get in Touch"
           title={isPersonalQuery ? "Let's talk about" : "Let's build"}
-          accentWord={isPersonalQuery ? 'your project.' : 'something remarkable.'}
+          accentWord={isPersonalQuery ? 'your project' : 'something remarkable'}
           subtitle={contactDetails.intro}
           align="left"
           as="h1"
