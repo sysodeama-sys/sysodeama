@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { fetchProducts } from '../api/projectsApi';
+import { productsData } from '../data/productsData';
 import SectionHeader from './ui/SectionHeader';
 import SurfaceCard from './ui/SurfaceCard';
 import Button from './ui/Button';
@@ -90,31 +90,10 @@ function ProductCard({ product, index }) {
 }
 
 export default function OurProducts() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle');
 
   const api = import.meta.env.VITE_API_URL || 'https://sysodeama-backend.onrender.com';
-
-  useEffect(() => {
-    let active = true;
-    fetchProducts()
-      .then((items) => {
-        if (active) setProducts(items);
-      })
-      .catch(() => {
-        if (active) setError(true);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const handleNotify = async (e) => {
     e.preventDefault();
@@ -158,32 +137,11 @@ export default function OurProducts() {
       </section>
 
       <section className="pb-20 px-4 sm:px-6 max-w-7xl mx-auto">
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[0, 1].map((idx) => (
-              <SurfaceCard key={idx} className="animate-pulse h-[420px]" hover={false}>
-                <div className="aspect-[16/10] bg-white/[0.04]" />
-                <div className="p-6 space-y-3">
-                  <div className="h-5 w-40 bg-white/[0.08] rounded" />
-                  <div className="h-4 w-full bg-white/[0.05] rounded" />
-                  <div className="h-4 w-2/3 bg-white/[0.05] rounded" />
-                </div>
-              </SurfaceCard>
-            ))}
-          </div>
-        ) : error ? (
-          <SurfaceCard className="p-10 text-center" hover={false}>
-            <p className="text-sm text-zinc-400">
-              Unable to load products from the backend right now. Please try again shortly.
-            </p>
-          </SurfaceCard>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {products.map((product, index) => (
-              <ProductCard key={product.id} product={product} index={index} />
-            ))}
-          </div>
-        )}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {productsData.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} />
+          ))}
+        </div>
       </section>
 
       <section className="pb-24 px-4 sm:px-6 max-w-3xl mx-auto text-center">

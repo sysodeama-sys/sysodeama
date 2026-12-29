@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import visualBannerImg from '../assets/LOGO_PNG.png';
-import { fetchFeaturedBuilds, fetchProducts } from '../api/projectsApi';
+import { featuredBuilds } from '../data/homeData';
+import { productsData } from '../data/productsData';
 import SectionHeader from './ui/SectionHeader';
 import Button from './ui/Button';
 import SurfaceCard from './ui/SurfaceCard';
@@ -45,40 +45,6 @@ const PILLARS = [
 ];
 
 export default function Home() {
-  const [featuredBuilds, setFeaturedBuilds] = useState([]);
-  const [buildsLoading, setBuildsLoading] = useState(true);
-  const [products, setProducts] = useState([]);
-  const [productsLoading, setProductsLoading] = useState(true);
-
-  useEffect(() => {
-    let active = true;
-    fetchFeaturedBuilds()
-      .then((items) => {
-        if (active) setFeaturedBuilds(items);
-      })
-      .catch(() => {
-        if (active) setFeaturedBuilds([]);
-      })
-      .finally(() => {
-        if (active) setBuildsLoading(false);
-      });
-
-    fetchProducts()
-      .then((items) => {
-        if (active) setProducts(items);
-      })
-      .catch(() => {
-        if (active) setProducts([]);
-      })
-      .finally(() => {
-        if (active) setProductsLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
   return (
     <div className="w-full">
       {/* ── HERO ── */}
@@ -258,70 +224,58 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {buildsLoading ? (
-              [0, 1].map((idx) => (
-                <SurfaceCard key={idx} className="animate-pulse" hover={false}>
-                  <div className="aspect-[16/10] bg-white/[0.04]" />
-                  <div className="p-6 space-y-2.5">
-                    <div className="h-3 w-32 bg-white/[0.06] rounded" />
-                    <div className="h-6 w-48 bg-white/[0.08] rounded" />
+            {featuredBuilds.map((proj, i) => {
+              const cardInner = (
+                <SurfaceCard className="hover:border-white/20">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <img
+                      src={proj.img}
+                      alt={proj.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 brightness-75 group-hover:brightness-90"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0F] via-transparent to-transparent" />
+                    <div className="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 font-mono text-[10px] uppercase tracking-wider text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                      {proj.slug ? 'View Case Study →' : 'Open Live ↗'}
+                    </div>
+                  </div>
+                  <div className="p-6 flex items-end justify-between gap-4">
+                    <div>
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-blue-400 mb-1.5">
+                        {proj.tag}
+                      </p>
+                      <h3 className="font-display text-xl font-bold text-white tracking-tight group-hover:text-blue-400 transition-colors">
+                        {proj.title}
+                      </h3>
+                    </div>
+                    <span className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-blue-500/40 group-hover:bg-blue-600/15 transition-all shrink-0">
+                      →
+                    </span>
                   </div>
                 </SurfaceCard>
-              ))
-            ) : (
-              featuredBuilds.map((proj, i) => {
-                const cardInner = (
-                  <SurfaceCard className="hover:border-white/20">
-                    <div className="relative aspect-[16/10] overflow-hidden">
-                      <img
-                        src={proj.img}
-                        alt={proj.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 brightness-75 group-hover:brightness-90"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0F] via-transparent to-transparent" />
-                      <div className="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 font-mono text-[10px] uppercase tracking-wider text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                        {proj.slug ? 'View Case Study →' : 'Open Live ↗'}
-                      </div>
-                    </div>
-                    <div className="p-6 flex items-end justify-between gap-4">
-                      <div>
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-blue-400 mb-1.5">
-                          {proj.tag}
-                        </p>
-                        <h3 className="font-display text-xl font-bold text-white tracking-tight group-hover:text-blue-400 transition-colors">
-                          {proj.title}
-                        </h3>
-                      </div>
-                      <span className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-blue-500/40 group-hover:bg-blue-600/15 transition-all shrink-0">
-                        →
-                      </span>
-                    </div>
-                  </SurfaceCard>
-                );
+              );
 
-                return (
-                  <motion.div
-                    key={proj.title}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-40px' }}
-                    transition={{ duration: 0.6, delay: i * 0.1 }}
-                    className={proj.pos === 'end' ? 'md:mt-14' : ''}
-                  >
-                    {proj.slug ? (
-                      <Link to={`/portfolio/${proj.slug}`} className="block group">
-                        {cardInner}
-                      </Link>
-                    ) : (
-                      <a href={proj.demo} target="_blank" rel="noreferrer" className="block group">
-                        {cardInner}
-                      </a>
-                    )}
-                  </motion.div>
-                );
-              })
-            )}
+              return (
+                <motion.div
+                  key={proj.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.6, delay: i * 0.1 }}
+                  className={proj.pos === 'end' ? 'md:mt-14' : ''}
+                >
+                  {proj.slug ? (
+                    <Link to={`/portfolio/${proj.slug}`} className="block group">
+                      {cardInner}
+                    </Link>
+                  ) : (
+                    <a href={proj.demo} target="_blank" rel="noreferrer" className="block group">
+                      {cardInner}
+                    </a>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -348,75 +302,63 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {productsLoading ? (
-              [0, 1].map((idx) => (
-                <SurfaceCard key={idx} className="animate-pulse" hover={false}>
-                  <div className="aspect-[16/10] bg-white/[0.04]" />
-                  <div className="p-6 space-y-2.5">
-                    <div className="h-3 w-28 bg-white/[0.06] rounded" />
-                    <div className="h-6 w-44 bg-white/[0.08] rounded" />
+            {productsData.map((product, i) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.55, delay: i * 0.08 }}
+              >
+                <SurfaceCard className="group h-full flex flex-col hover:border-white/20 hover:-translate-y-0.5">
+                  <div className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${product.gradient}`}>
+                    <img
+                      src={product.img}
+                      alt={product.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 brightness-80 group-hover:brightness-95"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C12] via-transparent to-transparent" />
+                    <div className="absolute top-4 left-4 px-3 py-1 bg-black/60 backdrop-blur-md border border-white/10 rounded-lg font-mono text-[10px] uppercase tracking-wider text-zinc-200">
+                      {product.category}
+                    </div>
+                  </div>
+
+                  <div className="p-6 flex flex-col flex-1 gap-4">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-blue-400 mb-1">
+                        {product.type}
+                      </p>
+                      <h3 className="font-display text-xl font-bold text-white group-hover:text-blue-400 transition-colors tracking-tight">
+                        {product.title}
+                      </h3>
+                      <p className="text-sm text-zinc-400 leading-relaxed mt-1.5 line-clamp-2">
+                        {product.description}
+                      </p>
+                    </div>
+
+                    <div className="flex gap-2.5 pt-3 mt-auto border-t border-white/[0.06]">
+                      <Link
+                        to={`/products/${product.slug}`}
+                        className="flex-1 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-zinc-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] rounded-xl transition-all"
+                      >
+                        Case Study
+                      </Link>
+                      {product.demo && (
+                        <a
+                          href={product.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex-1 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition-all flex items-center justify-center gap-1.5"
+                        >
+                          Live Demo ↗
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </SurfaceCard>
-              ))
-            ) : (
-              products.map((product, i) => (
-                <motion.div
-                  key={product.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.55, delay: i * 0.08 }}
-                >
-                  <SurfaceCard className="group h-full flex flex-col hover:border-white/20 hover:-translate-y-0.5">
-                    <div className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${product.gradient}`}>
-                      <img
-                        src={product.img}
-                        alt={product.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 brightness-80 group-hover:brightness-95"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C12] via-transparent to-transparent" />
-                      <div className="absolute top-4 left-4 px-3 py-1 bg-black/60 backdrop-blur-md border border-white/10 rounded-lg font-mono text-[10px] uppercase tracking-wider text-zinc-200">
-                        {product.category}
-                      </div>
-                    </div>
-
-                    <div className="p-6 flex flex-col flex-1 gap-4">
-                      <div>
-                        <p className="font-mono text-[10px] uppercase tracking-widest text-blue-400 mb-1">
-                          {product.type}
-                        </p>
-                        <h3 className="font-display text-xl font-bold text-white group-hover:text-blue-400 transition-colors tracking-tight">
-                          {product.title}
-                        </h3>
-                        <p className="text-sm text-zinc-400 leading-relaxed mt-1.5 line-clamp-2">
-                          {product.description}
-                        </p>
-                      </div>
-
-                      <div className="flex gap-2.5 pt-3 mt-auto border-t border-white/[0.06]">
-                        <Link
-                          to={`/products/${product.slug}`}
-                          className="flex-1 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-zinc-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] rounded-xl transition-all"
-                        >
-                          Case Study
-                        </Link>
-                        {product.demo && (
-                          <a
-                            href={product.demo}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="flex-1 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition-all flex items-center justify-center gap-1.5"
-                          >
-                            Live Demo ↗
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </SurfaceCard>
-                </motion.div>
-              ))
-            )}
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

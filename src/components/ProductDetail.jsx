@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { fetchProductBySlug } from '../api/projectsApi';
+import { productsData } from '../data/productsData';
 import SurfaceCard from './ui/SurfaceCard';
 import Button from './ui/Button';
 
@@ -14,74 +14,19 @@ const accentMap = {
 
 export default function ProductDetail() {
   const { slug } = useParams();
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
+  const product = productsData.find((p) => p.slug === slug);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
-  useEffect(() => {
-    let active = true;
-    fetchProductBySlug(slug)
-      .then((res) => {
-        if (!active) return;
-        setData(res);
-        setNotFound(false);
-        setActiveImageIndex(0);
-      })
-      .catch((err) => {
-        if (!active) return;
-        if (err.status === 404) {
-          setNotFound(true);
-        } else {
-          setData(null);
-        }
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
+  if (!product) return <Navigate to="/products" replace />;
 
-    return () => {
-      active = false;
-    };
-  }, [slug]);
-
-  if (notFound) return <Navigate to="/products" replace />;
-
-  if (loading) {
-    return (
-      <div className="w-full pt-32 pb-24 px-4 sm:px-6 max-w-7xl mx-auto animate-pulse space-y-8">
-        <div className="h-4 w-32 bg-white/[0.06] rounded" />
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10">
-          <div className="space-y-4">
-            <div className="h-12 w-3/4 bg-white/[0.08] rounded" />
-            <div className="h-4 w-full bg-white/[0.05] rounded" />
-            <div className="h-4 w-5/6 bg-white/[0.05] rounded" />
-          </div>
-          <div className="aspect-[16/10] bg-white/[0.04] rounded-2xl" />
-        </div>
-      </div>
-    );
-  }
-
-  if (!data?.product) {
-    return (
-      <div className="w-full pt-36 pb-24 px-4 sm:px-6 max-w-3xl mx-auto text-center">
-        <SurfaceCard className="p-10 space-y-4" hover={false}>
-          <p className="text-zinc-400 text-sm">
-            Unable to load product details from the backend right now.
-          </p>
-          <Button to="/products" variant="secondary" size="md">
-            Back to Products
-          </Button>
-        </SurfaceCard>
-      </div>
-    );
-  }
-
-  const { product, prevProduct, nextProduct } = data;
   const accent = accentMap[product.accentColor] || accentMap.blue;
+  const currentIndex = productsData.findIndex((p) => p.slug === slug);
+  const prevProduct = productsData[(currentIndex - 1 + productsData.length) % productsData.length];
+  const nextProduct = productsData[(currentIndex + 1) % productsData.length];
+
   const galleryImages = product.gallery?.length ? product.gallery : [product.img];
-  const activeImage = galleryImages[activeImageIndex] || product.img;
+  const safeIndex = activeImageIndex < galleryImages.length ? activeImageIndex : 0;
+  const activeImage = galleryImages[safeIndex] || product.img;
   const paragraphs = product.longDescription.split('\n\n');
 
   return (
@@ -146,7 +91,7 @@ export default function ProductDetail() {
             <div className="relative aspect-[16/10] overflow-hidden bg-black/50 group">
               <img
                 src={activeImage}
-                alt={`${product.title} preview ${activeImageIndex + 1}`}
+                alt={`${product.title} preview ${safeIndex + 1}`}
                 className="w-full h-full object-cover"
               />
               {galleryImages.length > 1 && (
@@ -154,7 +99,7 @@ export default function ProductDetail() {
                   <button
                     type="button"
                     onClick={() =>
-                      setActiveImageIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length)
+                      setActiveImageIndex((safeIndex - 1 + galleryImages.length) % galleryImages.length)
                     }
                     aria-label="Previous screenshot"
                     className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-black/65 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
@@ -163,14 +108,14 @@ export default function ProductDetail() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setActiveImageIndex((prev) => (prev + 1) % galleryImages.length)}
+                    onClick={() => setActiveImageIndex((safeIndex + 1) % galleryImages.length)}
                     aria-label="Next screenshot"
                     className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-black/65 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     ›
                   </button>
                   <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md border border-white/10 font-mono text-[10px] text-zinc-200">
-                    {activeImageIndex + 1} / {galleryImages.length}
+                    {safeIndex + 1} / {galleryImages.length}
                   </div>
                 </>
               )}
@@ -185,7 +130,7 @@ export default function ProductDetail() {
                     onClick={() => setActiveImageIndex(idx)}
                     aria-label={`View screenshot ${idx + 1}`}
                     className={`relative aspect-[16/10] rounded-lg overflow-hidden border transition-all ${
-                      activeImageIndex === idx
+                      safeIndex === idx
                         ? 'border-blue-500 ring-2 ring-blue-500/30'
                         : 'border-white/10 opacity-60 hover:opacity-100'
                     }`}
@@ -268,35 +213,33 @@ export default function ProductDetail() {
       </section>
 
       <div className="mt-16 pt-8 border-t border-white/[0.07] flex flex-col sm:flex-row justify-between gap-4">
-        {prevProduct && (
-          <Link
-            to={`/products/${prevProduct.slug}`}
-            className="group flex items-center gap-3 text-sm text-zinc-400 hover:text-white transition-colors"
-          >
-            <span>←</span>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-600">Previous</div>
-              <div className="font-display font-semibold text-white group-hover:text-blue-400 transition-colors">
-                {prevProduct.title}
-              </div>
+        <Link
+          to={`/products/${prevProduct.slug}`}
+          onClick={() => setActiveImageIndex(0)}
+          className="group flex items-center gap-3 text-sm text-zinc-400 hover:text-white transition-colors"
+        >
+          <span>←</span>
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-600">Previous</div>
+            <div className="font-display font-semibold text-white group-hover:text-blue-400 transition-colors">
+              {prevProduct.title}
             </div>
-          </Link>
-        )}
+          </div>
+        </Link>
 
-        {nextProduct && (
-          <Link
-            to={`/products/${nextProduct.slug}`}
-            className="group flex items-center gap-3 text-sm text-zinc-400 hover:text-white transition-colors sm:text-right sm:flex-row-reverse"
-          >
-            <span>→</span>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-600">Next</div>
-              <div className="font-display font-semibold text-white group-hover:text-blue-400 transition-colors">
-                {nextProduct.title}
-              </div>
+        <Link
+          to={`/products/${nextProduct.slug}`}
+          onClick={() => setActiveImageIndex(0)}
+          className="group flex items-center gap-3 text-sm text-zinc-400 hover:text-white transition-colors sm:text-right sm:flex-row-reverse"
+        >
+          <span>→</span>
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-600">Next</div>
+            <div className="font-display font-semibold text-white group-hover:text-blue-400 transition-colors">
+              {nextProduct.title}
             </div>
-          </Link>
-        )}
+          </div>
+        </Link>
       </div>
     </div>
   );
