@@ -9,6 +9,7 @@ import ProjectDetail from './components/ProjectDetail';
 // import Pricing from './components/Pricing';
 import Contact from './components/Contact';
 import OurProducts from './components/OurProducts';
+import ProductDetail from './components/ProductDetail';
 import FAQ from './components/FAQ';
 import NotFound from './components/NotFound';
 
@@ -25,6 +26,7 @@ function App() {
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/portfolio/:slug" element={<ProjectDetail />} />
           <Route path="/products" element={<OurProducts />} />
+          <Route path="/products/:slug" element={<ProductDetail />} />
           <Route path="/ourproducts" element={<Navigate to="/products" replace />} />
           {/* <Route path="/pricing" element={<Pricing setSelectedPlan={setSelectedPlan} />} /> */}
           <Route path="/contact" element={<Contact />} />

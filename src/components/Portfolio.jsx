@@ -111,7 +111,7 @@ export default function Portfolio() {
     };
   }, []);
 
-  const categories = ['All', 'Web Ecosystems', 'Backend Architecture'];
+  const categories = ['All', 'AI & RAG Systems', 'Web Ecosystems', 'Backend Architecture'];
   const filteredProjects =
     filter === 'All' ? projects : projects.filter((p) => p.category === filter);
 

@@ -23,3 +23,12 @@ export async function fetchFeaturedBuilds() {
   const data = await requestJson('/featured-builds');
   return data.featuredBuilds || [];
 }
+
+export async function fetchProducts() {
+  const data = await requestJson('/products');
+  return data.products || [];
+}
+
+export async function fetchProductBySlug(slug) {
+  return requestJson(`/products/${encodeURIComponent(slug)}`);
+}
