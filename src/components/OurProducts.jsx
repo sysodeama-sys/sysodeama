@@ -65,7 +65,7 @@ function ProductCard({ product, index }) {
             )}
           </div>
 
-          <div className="flex gap-2.5 pt-3 border-t border-white/[0.06]">
+          <div className="flex flex-col sm:flex-row gap-2.5 pt-3 border-t border-white/[0.06]">
             <Link
               to={`/products/${product.slug}`}
               className="flex-1 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-zinc-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] rounded-xl transition-all"

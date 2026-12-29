@@ -58,7 +58,7 @@ export default function ProductDetail() {
             <span className="text-zinc-400">{product.category}</span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.02]">
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.04] break-words">
             {product.title}
           </h1>
 
@@ -102,7 +102,7 @@ export default function ProductDetail() {
                       setActiveImageIndex((safeIndex - 1 + galleryImages.length) % galleryImages.length)
                     }
                     aria-label="Previous screenshot"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-black/65 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-black/65 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                   >
                     ‹
                   </button>
@@ -110,7 +110,7 @@ export default function ProductDetail() {
                     type="button"
                     onClick={() => setActiveImageIndex((safeIndex + 1) % galleryImages.length)}
                     aria-label="Next screenshot"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-black/65 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-black/65 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                   >
                     ›
                   </button>

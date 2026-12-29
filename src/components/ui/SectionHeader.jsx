@@ -30,10 +30,10 @@ export default function SectionHeader({
       )}
 
       <Heading
-        className={`font-display font-bold tracking-tight text-white leading-[1.02] ${
+        className={`font-display font-bold tracking-tight text-white leading-[1.04] break-words ${
           as === 'h1'
-            ? 'text-4xl sm:text-5xl lg:text-6xl'
-            : 'text-3xl sm:text-4xl lg:text-5xl'
+            ? 'text-3xl sm:text-5xl lg:text-6xl'
+            : 'text-2xl sm:text-4xl lg:text-5xl'
         }`}
       >
         {title}{' '}

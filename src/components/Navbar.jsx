@@ -129,7 +129,7 @@ export default function Navbar() {
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: -14, opacity: 0, scale: 0.98 }}
               transition={{ type: 'spring', duration: 0.35 }}
-              className="absolute top-20 left-4 right-4 bg-[#0B0B0F] border border-white/10 rounded-2xl p-3 shadow-2xl space-y-1"
+              className="absolute top-20 left-4 right-4 max-h-[calc(100vh-6rem)] overflow-y-auto bg-[#0B0B0F] border border-white/10 rounded-2xl p-3 shadow-2xl space-y-1"
               onClick={(e) => e.stopPropagation()}
             >
               {[...NAV_ITEMS, { name: 'FAQ', path: '/faq' }, { name: 'Contact', path: '/contact' }].map((item, idx) => (
